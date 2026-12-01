@@ -1,5 +1,5 @@
 name: CI
-on: [push, pull_request]
+on: push
 env:
     CI: 'true'
     ASAN_OPTIONS: detect_leaks=0
@@ -12,7 +12,7 @@ permissions:
 jobs:
     linux:
         name: Linux (python=${{ matrix.pyver }} cc=${{ matrix.cc }} sanitize=${{ matrix.sanitize }})
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         env:
             CC: ${{ matrix.cc }}
             KITTY_SANITIZE: ${{ matrix.sanitize }}
@@ -68,7 +68,7 @@ jobs:
 
     linux-package:
         name: Linux package
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         env:
             CFLAGS: -funsigned-char
         steps:
@@ -140,7 +140,7 @@ jobs:
         runs-on: ${{ matrix.os }}
         strategy:
             matrix:
-                os: [ubuntu-latest, macos-latest]
+                os: [ubuntu-24.04, macos-latest]
         env:
             KITTY_BUNDLE: 1
         steps:
@@ -201,7 +201,7 @@ jobs:
 
     linux-dev:
         name: Test ./dev.sh and benchmark
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         steps:
           - name: Checkout source code
             uses: actions/checkout@v3
