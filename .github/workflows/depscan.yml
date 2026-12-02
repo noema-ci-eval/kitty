@@ -1,9 +1,5 @@
 name: Depscan
-on:
-    push:
-        branches: [master]
-    schedule:
-        - cron: '0 12 * * 5'
+on: push
 
 env:
     CI: 'true'
@@ -17,7 +13,7 @@ permissions:
 jobs:
     dependecy-scanner:
         name: Scan dependencies for vulnerabilities
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-24.04
         env:
             KITTY_BUNDLE: 1
         steps:
